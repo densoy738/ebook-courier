@@ -1,0 +1,7 @@
+# Written by the courier on your PC, never committed
+logs/
+archive/
+.staging/
+.courier-state.json
+.courier.lock
+node_modules/

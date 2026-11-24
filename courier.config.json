@@ -1,0 +1,14 @@
+{
+  "teams": {
+    "scout": "..\\ebook-owlsources\\owl-sources",
+    "architect": "..\\ebook-architect",
+    "writing-team": "..\\ebook-factory",
+    "designer": "..\\ebook-designer",
+    "shopkeeper": "..\\ebook-shopkeeper",
+    "promoter": null
+  },
+  "poll_seconds": 20,
+  "extra_books": [],
+  "skip_books": [],
+  "autostart": false
+}

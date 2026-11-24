@@ -1,0 +1,14 @@
+{
+  "name": "ebook-courier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Carries finished handoffs between the ebook teams' outboxes and inboxes, checks them, and keeps a log per book.",
+  "type": "module",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "check": "node courier.mjs check",
+    "run-once": "node courier.mjs run",
+    "watch": "node courier.mjs watch",
+    "test": "node --test tests/courier.test.mjs"
+  }
+}
