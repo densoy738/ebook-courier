@@ -37,7 +37,7 @@ export function loadConfig(file = path.join(HOME, 'courier.config.json'), home =
 function openLog(cfg) {
   const f = path.join(cfg.home, 'logs', 'index.html');
   if (!fs.existsSync(f)) { console.log('No log yet. Run the courier once first.'); return; }
-  const c = process.platform === 'win32' ? ['cmd', ['/c', 'start', '""', f]] : [process.platform === 'darwin' ? 'open' : 'xdg-open', [f]];
+  const c = process.platform === 'win32' ? ['explorer.exe', [f]] : [process.platform === 'darwin' ? 'open' : 'xdg-open', [f]];
   try { spawn(c[0], c[1], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref(); } catch { /* no browser here */ }
 }
 

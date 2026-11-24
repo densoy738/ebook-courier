@@ -5,3 +5,4 @@ archive/
 .courier-state.json
 .courier.lock
 node_modules/
+.install/
