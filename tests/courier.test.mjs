@@ -316,3 +316,37 @@ test('placeholder rules match the teams', () => {
   assert.equal(notesHaveEntries('# X\n\n| ID | A |\n|---|---|\n| 1 | b |\n'), true);
   assert.equal(notesHaveEntries('# X\n\n## 2026-11-21 · Square\n- File: x\n'), true);
 });
+
+test('team hook installer adds one Stop hook, keeps other settings, and removes cleanly', async () => {
+  const { updateSettings } = await import('../install-team-hooks.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hooks-'));
+  const f = path.join(dir, '.claude', 'settings.local.json');
+  write(dir, '.claude/settings.local.json', JSON.stringify({ permissions: { allow: ['Bash(ls)'] }, hooks: { Stop: [{ hooks: [{ type: 'command', command: 'echo mine' }] }] } }));
+  const cmd = 'node "C:/Users/x/Documents/ebook-courier/courier.mjs" hook';
+  updateSettings(f, { command: cmd });
+  updateSettings(f, { command: cmd });
+  let s = JSON.parse(fs.readFileSync(f, 'utf8'));
+  assert.deepEqual(s.permissions, { allow: ['Bash(ls)'] });
+  const all = s.hooks.Stop.flatMap((g) => g.hooks.map((h) => h.command));
+  assert.deepEqual(all, ['echo mine', cmd]);
+  updateSettings(f, { remove: true });
+  s = JSON.parse(fs.readFileSync(f, 'utf8'));
+  assert.deepEqual(s.hooks.Stop.flatMap((g) => g.hooks.map((h) => h.command)), ['echo mine']);
+});
+
+test('hook mode prints only a JSON systemMessage and carries the handoff', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const s = sandbox();
+  scoutReady(s);
+  setup(s, 'architect');
+  const cfgFile = path.join(s.root, 'cfg.json');
+  fs.writeFileSync(cfgFile, JSON.stringify({ teams: { scout: s.roots.scout, architect: s.roots.architect }, home: s.home }));
+  const courier = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'courier.mjs');
+  const r = spawnSync(process.execPath, [courier, 'hook', '--config', cfgFile], { input: '{}', encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const out = JSON.parse(r.stdout);
+  assert.match(out.systemMessage, /DELIVERED Scout → Architect/);
+  assert.ok(has(s, 'architect', 'inbox/scout/source-pack.md'));
+  const again = spawnSync(process.execPath, [courier, 'hook', '--config', cfgFile], { input: '{}', encoding: 'utf8' });
+  assert.equal(again.stdout, '');
+});

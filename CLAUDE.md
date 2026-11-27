@@ -10,7 +10,8 @@ team's inbox, checks them, and logs a timeline per book. README.md explains it f
   starts are a later step and go only through `hooks.mjs` (`onDelivered`) behind
   `"autostart": true`. Don't add them unless the owner asks.
 - **The only writes outside this folder** are into `projects/<slug>/inbox/<from-team>/` of a team
-  that already set the book up. Never write to a team's `work/`, `outbox/`, `state.json`,
+  that already set the book up, plus `install-team-hooks.mjs`, which only edits each team repo's
+  `.claude/settings.local.json` (the Stop hook) and `.git/info/exclude`. Never write to a team's `work/`, `outbox/`, `state.json`,
   `notes/` or anything else, and never create a team's project folder.
 - **Never lose an inbox.** Every replacement archives the previous content in `archive/` first.
 - **One slug per book.** The Scout issues it. A handoff file whose slug differs blocks.

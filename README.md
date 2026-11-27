@@ -29,19 +29,27 @@ Claude Code and run its next step (usually `/intake`). Automatic starts come lat
 3. **Try it.** Double-click **Check only.cmd**. It shows every book and what the courier would
    do, and changes nothing.
 
-## Make it run by itself (recommended)
+## Make it run by itself
 
-Double-click **Start with Windows.cmd** once. From then on the courier starts with no window
-every time you sign in, and carries each handoff about 20 seconds after a team finishes. You
-don't need to double-click anything else. To see what it did, open the book log.
+**Connected to the teams (set up).** Each team's Claude Code runs the courier the moment its
+session finishes a reply. If that reply finished a handoff, the courier checks it and carries it
+straight away, and the team's chat shows one line such as
+`Courier: DELIVERED Architect → Writing Team ...`. Nothing to double-click.
+This lives in each team repo's `.claude/settings.local.json`, your PC's own settings, which are
+never committed. **Connect team hooks.cmd** sets it up (safe to run again) and **Disconnect team
+hooks.cmd** removes it. Restart an open team session after either one.
 
-To undo it, double-click **Stop starting with Windows.cmd**.
+**Optional safety net.** **Start with Windows.cmd** also runs the courier hidden in the
+background from every sign-in, checking every 20 seconds, so work finished outside Claude Code
+is carried too. **Stop starting with Windows.cmd** undoes it.
 
 ## Everyday use
 
 | Double-click | What it does |
 |---|---|
-| **Start with Windows.cmd** | Once: the courier runs in the background from every sign-in. |
+| **Connect team hooks.cmd** | Once: each team runs the courier when it finishes a reply. |
+| **Disconnect team hooks.cmd** | Undoes that. |
+| **Start with Windows.cmd** | Optional: the courier also runs in the background from every sign-in. |
 | **Stop starting with Windows.cmd** | Undoes that and stops the background courier. |
 | **Start courier.cmd** | Starts the courier in a small minimized window and opens the book log. It checks every 20 seconds and carries each handoff as soon as it is ready. |
 | **Stop courier.cmd** | Stops a running courier, in a window or in the background (it starts again at your next sign-in if you used Start with Windows). |
