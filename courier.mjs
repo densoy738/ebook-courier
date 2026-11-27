@@ -107,7 +107,7 @@ async function main() {
 
   const hooks = await loadHooks(cfg);
   if (cmd === 'run') {
-    if (!lock(cfg)) { console.log('The courier is already running in another window. Nothing to do here.'); return; }
+    if (!lock(cfg)) { console.log('The courier is already running (in the background or in another window), so it carries handoffs by itself. Nothing to do here.'); return; }
     const seen = new Map();
     console.log(`Courier run · ${localStamp()}`);
     pass(cfg, { mode: 'run', seen });
@@ -119,7 +119,7 @@ async function main() {
   }
 
   if (cmd === 'watch') {
-    if (!lock(cfg)) { console.log('The courier is already running in another window.'); return; }
+    if (!lock(cfg)) { console.log('The courier is already running (in the background or in another window).'); return; }
     const every = Math.max(5, Number(cfg.poll_seconds) || 20);
     console.log(`Ebook courier is watching ${ROUTES.length} routes, every ${every} seconds. Close this window to stop.`);
     console.log(`Book log: ${path.join(cfg.home, 'logs', 'index.html')}\n`);

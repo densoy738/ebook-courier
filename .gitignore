@@ -6,3 +6,4 @@ archive/
 .courier.lock
 node_modules/
 .install/
+courier-console.log

@@ -29,12 +29,22 @@ Claude Code and run its next step (usually `/intake`). Automatic starts come lat
 3. **Try it.** Double-click **Check only.cmd**. It shows every book and what the courier would
    do, and changes nothing.
 
+## Make it run by itself (recommended)
+
+Double-click **Start with Windows.cmd** once. From then on the courier starts with no window
+every time you sign in, and carries each handoff about 20 seconds after a team finishes. You
+don't need to double-click anything else. To see what it did, open the book log.
+
+To undo it, double-click **Stop starting with Windows.cmd**.
+
 ## Everyday use
 
 | Double-click | What it does |
 |---|---|
+| **Start with Windows.cmd** | Once: the courier runs in the background from every sign-in. |
+| **Stop starting with Windows.cmd** | Undoes that and stops the background courier. |
 | **Start courier.cmd** | Starts the courier in a small minimized window and opens the book log. It checks every 20 seconds and carries each handoff as soon as it is ready. |
-| **Stop courier.cmd** | Stops it. Closing the "Ebook courier" window does the same. |
+| **Stop courier.cmd** | Stops a running courier, in a window or in the background (it starts again at your next sign-in if you used Start with Windows). |
 | **Run courier once.cmd** | One pass: carries what is ready now, shows the result, and stops. Good for test runs. |
 | **Check only.cmd** | Looks only. Copies nothing and writes no log. |
 | **Open book log.cmd** | Opens the log page in your browser. |
